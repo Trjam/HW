@@ -1,14 +1,17 @@
 server:
   port: ${APP_PORT:8081}
-  address: ${APP_URL:localhost}
+  address: ${APP_URL:0.0.0.0}
 
 spring:
   application:
     name: notification-service
   config:
-    import: ${CONFIG_SERVER:optional:configserver:http://localhost:8888}
+    import: optional:configserver:${CONFIG_SERVER:http://localhost:8888}
 
 eureka:
   client:
     service-url:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost} # 👈 Имя контейнера
+    prefer-ip-address: false

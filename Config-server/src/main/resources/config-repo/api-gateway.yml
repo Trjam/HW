@@ -1,11 +1,12 @@
 eureka:
   client:
+    registry-fetch-interval-seconds: 5
     register-with-eureka: true
     fetch-registry: true
   instance:
-    prefer-ip-address: true
-    ip-address: ${IP:127.0.0.1}
-    hostname: ${HOST:localhost}
+    prefer-ip-address: false
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    instance-id: ${spring.application.name}:${server.port}
     lease-renewal-interval-in-seconds: 10
     lease-expiration-duration-in-seconds: 30
 
