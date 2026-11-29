@@ -1,6 +1,12 @@
 server:
   port: ${SERVER_PORT:8888}
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
 spring:
   application:
     name: config-server
@@ -17,6 +23,6 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
   instance:
-    prefer-ip-address: true
-    ip-address: ${IP:127.0.0.1}
-    hostname: ${HOST:localhost}
+    prefer-ip-address: false
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    instance-id: ${spring.application.name}:${server.port}
